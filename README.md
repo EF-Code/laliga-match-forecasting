@@ -136,6 +136,12 @@ run, not a claim that the model generalizes beyond the held-out seasons.
 | Validation (2024/25) | 380 | 0.5421 | 0.9861 | 0.5846 |
 | Test (2025/26) | 380 | 0.5158 | 0.9807 | 0.5769 |
 
+As a simpler control, predict the class probabilities observed in the training seasons for every match. This yields 44.47% accuracy and 1.0706 log loss on validation, and 48.95% accuracy and 1.0488 log loss on test. The [release audit](scripts/audit_release.py) recomputes these numbers and checks that match IDs do not overlap across splits, dates are strictly separated, and labels agree with the recorded scores.
+
+```bash
+python scripts/audit_release.py --revision c658ffa5b8897504b5885bce0efc8c51ecf94311
+```
+
 The metrics are intended as a reproducibility checkpoint. Future models should
 also be compared with simple dynamic baselines, evaluated chronologically, and
 calibrated before any practical use.
@@ -195,7 +201,7 @@ from the [Hugging Face dataset page](https://huggingface.co/datasets/NewSonnet/l
 ## Sources and attribution
 
 The base results and basic match statistics come from
-[Football-Data.co.uk Spain data](https://www.football-data.co.uk/spainm.php).
+[Football-Data.co.uk Spain data](https://www.football-data.co.uk/spainm.php). Its [current fair data usage policy](https://football-data.co.uk/contact.php) limits intended use to personal use and academic research under its download limits. The policy does not establish permission for downstream redistribution of the source-derived Hub snapshot. Do not treat this repository as granting that permission.
 
 The enrichment comes from [StatsBomb Open Data](https://github.com/hudl/open-data).
 Read the source repository's [README and terms](https://github.com/hudl/open-data/blob/master/README.md)
